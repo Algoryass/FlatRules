@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FlatRules · Pisos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header>
+        <a th:href="@{/}"><img th:src="@{/img/logo.png}" alt="FlatRules"></a>
+        <a class="marca" th:href="@{/}">FLATRULES</a>
+        <a th:href="@{/pisos}">Pisos</a>
+    </header>
+    <main>
+        <h1>Pisos</h1>
+        <p><a class="boton" th:href="@{/pisos/nuevo}">+ Crear piso</a></p>
+
+        <p th:if="${#lists.isEmpty(pisos)}" class="gris">Todavía no hay pisos.</p>
+
+        <table th:unless="${#lists.isEmpty(pisos)}">
+            <tr>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Código</th>
+                <th>Creado</th>
+                <th>Compañeros</th>
+                <th></th>
+            </tr>
+            <tr th:each="p : ${pisos}">
+                <td><a th:href="@{/pisos/{id}(id=${p.id})}" th:text="${p.nombre}">Piso</a></td>
+                <td th:text="${p.direccion}">Dirección</td>
+                <td><b th:text="${p.codigoInvitacion}">CODIGO</b></td>
+                <td th:text="${#temporals.format(p.fechaCreacion, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${#lists.size(p.usuarios)}">0</td>
+                <td><a class="boton secundario" th:href="@{/pisos/{id}/editar(id=${p.id})}">Editar</a></td>
+            </tr>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FlatRules · Piso</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header>
+        <a th:href="@{/}"><img th:src="@{/img/logo.png}" alt="FlatRules"></a>
+        <a class="marca" th:href="@{/}">FLATRULES</a>
+        <a th:href="@{/pisos}">Pisos</a>
+    </header>
+    <main>
+        <h1 th:text="${piso.id == null} ? 'Crear piso' : 'Editar piso'">Crear piso</h1>
+
+        <form class="tarjeta" th:action="@{/pisos/guardar}" th:object="${piso}" method="post">
+
+            <div th:if="${#fields.hasErrors('*')}" class="aviso">
+                El formulario contiene errores. Revise los campos.
+            </div>
+
+            <!-- Campo oculto con el id: si tiene valor, se edita; si no, se crea -->
+            <input type="hidden" th:field="*{id}">
+
+            <label>Nombre del piso:</label>
+            <input type="text" th:field="*{nombre}" placeholder="Piso Gran Vía">
+            <span class="error" th:errors="*{nombre}"></span>
+
+            <label>Dirección:</label>
+            <input type="text" th:field="*{direccion}" placeholder="Calle y número">
+            <span class="error" th:errors="*{direccion}"></span>
+
+            <label>Código de invitación (déjalo vacío y se crea solo):</label>
+            <input type="text" th:field="*{codigoInvitacion}" maxlength="10">
+            <span class="error" th:errors="*{codigoInvitacion}"></span>
+
+            <p>
+                <button type="submit">Guardar</button>
+                <a class="boton secundario" th:href="@{/pisos}">Cancelar</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FlatRules · Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header>
+        <a th:href="@{/}"><img th:src="@{/img/logo.png}" alt="FlatRules"></a>
+        <a class="marca" th:href="@{/}">FLATRULES</a>
+        <a th:href="@{/pisos}">Pisos</a>
+    </header>
+    <main>
+        <h1>FlatRules · versión 1</h1>
+        <p>Estructura inicial con conexión a la base de datos <b>flatrules</b> (MySQL 8).</p>
+
+        <p class="ok">Conexión con la BBDD correcta. Filas que hay ahora en cada tabla:</p>
+
+        <div class="rejilla">
+            <div class="tarjeta contador" th:each="fila : ${filas}">
+                <b th:text="${fila.value}">0</b>
+                <span th:text="${fila.key}">tabla</span>
+            </div>
+        </div>
+
+        <p><a class="boton" th:href="@{/pisos}">Ver pisos</a></p>
+    </main>
+</body>
+</html>

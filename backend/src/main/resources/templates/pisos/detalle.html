@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FlatRules · Piso</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header>
+        <a th:href="@{/}"><img th:src="@{/img/logo.png}" alt="FlatRules"></a>
+        <a class="marca" th:href="@{/}">FLATRULES</a>
+        <a th:href="@{/pisos}">Pisos</a>
+    </header>
+    <main>
+        <h1 th:text="${piso.nombre}">Piso</h1>
+        <p>
+            <span th:if="${piso.direccion != null and !#strings.isEmpty(piso.direccion)}"
+                  th:text="${piso.direccion} + ' · '">Dirección · </span>
+            Código de invitación: <b th:text="${piso.codigoInvitacion}">CODIGO</b> ·
+            <a th:href="@{/pisos/{id}/editar(id=${piso.id})}">Editar</a>
+        </p>
+
+        <!-- usuario: N usuarios viven en 1 piso -->
+        <h2>Compañeros</h2>
+        <p th:if="${#lists.isEmpty(usuarios)}" class="gris">Nadie vive aquí todavía.</p>
+        <table th:unless="${#lists.isEmpty(usuarios)}">
+            <tr><th>Nombre</th><th>Email</th><th>Rol</th></tr>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nombre}">Nombre</td>
+                <td th:text="${u.email}">email</td>
+                <td th:text="${u.rol}">rol</td>
+            </tr>
+        </table>
+
+        <!-- norma: N normas pertenecen a 1 piso -->
+        <h2>Normas</h2>
+        <p><a class="boton" th:href="@{/pisos/{id}/normas/nueva(id=${piso.id})}">+ Proponer norma</a></p>
+        <p th:if="${#lists.isEmpty(normas)}" class="gris">No hay normas.</p>
+        <table th:unless="${#lists.isEmpty(normas)}">
+            <tr><th>Título</th><th>Descripción</th><th>Estado</th><th></th></tr>
+            <tr th:each="n : ${normas}">
+                <td th:text="${n.titulo}">Título</td>
+                <td th:text="${n.descripcion}">Descripción</td>
+                <td><span class="etiqueta" th:classappend="${n.estado}" th:text="${n.estado}">estado</span></td>
+                <td>
+                    <form class="en-linea" th:if="${n.estado == 'propuesta'}"
+                          th:action="@{/normas/{id}/aceptar(id=${n.id})}" method="post">
+                        <button type="submit" class="secundario">Aceptar</button>
+                    </form>
+                    <form class="en-linea" th:action="@{/normas/{id}/eliminar(id=${n.id})}" method="post">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+
+        <!-- tarea: N tareas son de 1 piso y le tocan a 1 usuario -->
+        <h2>Tareas</h2>
+        <p th:if="${#lists.isEmpty(tareas)}" class="gris">No hay tareas.</p>
+        <table th:unless="${#lists.isEmpty(tareas)}">
+            <tr><th>Tarea</th><th>Le toca a</th><th>Fecha límite</th><th>Hecha</th></tr>
+            <tr th:each="t : ${tareas}">
+                <td th:text="${t.titulo}">Tarea</td>
+                <td th:text="${t.usuario.nombre}">Usuario</td>
+                <td th:text="${t.fechaLimite != null} ? ${#temporals.format(t.fechaLimite, 'dd/MM/yyyy')} : '-'">-</td>
+                <td th:text="${t.hecha} ? 'Sí' : 'No'">No</td>
+            </tr>
+        </table>
+
+        <!-- gasto: N gastos son de 1 piso y los pagó 1 usuario -->
+        <h2>Gastos</h2>
+        <p th:if="${#lists.isEmpty(gastos)}" class="gris">No hay gastos.</p>
+        <table th:unless="${#lists.isEmpty(gastos)}">
+            <tr><th>Concepto</th><th>Lo pagó</th><th>Fecha</th><th>Importe</th></tr>
+            <tr th:each="g : ${gastos}">
+                <td th:text="${g.concepto}">Concepto</td>
+                <td th:text="${g.usuario.nombre}">Usuario</td>
+                <td th:text="${#temporals.format(g.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${g.importe} + ' €'">0 €</td>
+            </tr>
+        </table>
+        <p class="tarjeta">
+            Total: <b th:text="${totalGastos} + ' €'">0 €</b> ·
+            A cada persona le toca: <b th:text="${reparto} + ' €'">0 €</b>
+            <span class="gris">(se calcula, no se guarda en la BBDD)</span>
+        </p>
+
+        <!-- votacion: N votaciones son de 1 piso; voto: N votos responden a 1 votación -->
+        <h2>Votaciones</h2>
+        <p th:if="${#lists.isEmpty(votaciones)}" class="gris">No hay votaciones.</p>
+        <div class="tarjeta" th:each="v : ${votaciones}">
+            <b th:text="${v.pregunta}">Pregunta</b>
+            <span class="gris" th:if="${v.fechaCierre != null}"
+                  th:text="' · cierra el ' + ${#temporals.format(v.fechaCierre, 'dd/MM/yyyy')}"></span>
+            <ul>
+                <li th:each="voto : ${v.votos}">
+                    <span th:text="${voto.usuario.nombre}">Usuario</span>:
+                    <b th:text="${voto.respuesta} ? 'Sí' : 'No'">Sí</b>
+                </li>
+            </ul>
+            <span class="gris" th:text="${#lists.size(v.votos)} + ' voto(s)'">0 votos</span>
+        </div>
+    </main>
+</body>
+</html>
