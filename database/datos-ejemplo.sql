@@ -3,6 +3,7 @@
 -- (las contraseñas son de prueba; en la app real se guardarán cifradas)
 -- =====================================================================
 USE flatrules;
+SET NAMES utf8mb4;
 
 INSERT INTO piso (nombre, direccion, codigo_invitacion, fecha_creacion) VALUES
   ('Piso Gran Vía', 'Calle Gran Vía 12, 3ºB, Madrid', 'GV2026', '2026-09-01');

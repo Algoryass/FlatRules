@@ -5,6 +5,8 @@
 -- Docker ejecuta este archivo solo la primera vez que crea la BBDD.
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS flatrules
   CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE flatrules;
