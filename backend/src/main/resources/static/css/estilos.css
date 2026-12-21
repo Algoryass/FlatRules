@@ -1,0 +1,71 @@
+/* FlatRules · colores del logo */
+:root {
+    --granate: #6E0010;
+    --dorado: #E0A83F;
+    --crema: #FAF6EE;
+    --tinta: #2B1B1B;
+    --gris: #8A7A72;
+    --borde: #E6DCCB;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--crema);
+    color: var(--tinta);
+}
+header {
+    background: var(--granate);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+header img { height: 40px; background: var(--crema); border-radius: 8px; padding: 2px; }
+header a { color: var(--crema); text-decoration: none; font-weight: 600; }
+header a.marca { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+main { max-width: 1000px; margin: 32px auto; padding: 0 24px; }
+h1 { color: var(--granate); }
+h2 { color: var(--granate); margin-top: 32px; border-bottom: 2px solid var(--borde); padding-bottom: 4px; }
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+th { background: var(--granate); color: var(--crema); text-align: left; padding: 10px; }
+td { padding: 10px; border-bottom: 1px solid var(--borde); }
+.boton, button {
+    display: inline-block;
+    background: var(--granate);
+    color: var(--crema);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton.secundario, button.secundario { background: var(--dorado); color: var(--tinta); }
+form.en-linea { display: inline; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type=text], input[type=date], textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 15px;
+}
+.error { color: #B00020; font-size: 13px; }
+.aviso { background: #FDECEC; color: #B00020; padding: 10px; border-radius: 8px; }
+.ok { background: #E8F5E9; color: #1B5E20; padding: 10px; border-radius: 8px; }
+.etiqueta { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+.etiqueta.aceptada { background: #E8F5E9; color: #1B5E20; }
+.etiqueta.propuesta { background: #FFF4DD; color: #8A5A00; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.contador { text-align: center; }
+.contador b { display: block; font-size: 28px; color: var(--granate); }
+.gris { color: var(--gris); }
